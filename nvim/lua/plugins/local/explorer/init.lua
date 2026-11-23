@@ -214,6 +214,14 @@ local function ex_create()
   end
   map("<CR>", actions.on_enter, "Open file / expand folder")
   map("l", actions.on_enter, "Open file / expand folder")
+  map("<2-LeftMouse>", function()
+    local m = vim.fn.getmousepos()
+    local s = cur()
+    if s and s.win and m.winid == s.win and m.line >= 1 then
+      pcall(api.nvim_win_set_cursor, s.win, { m.line, 0 })
+    end
+    actions.on_enter()
+  end, "Open file / expand folder (double-click)")
   map("h", actions.on_collapse, "Collapse folder")
   map("H", actions.go_up, "Move root up one level")
   map("L", actions.go_in, "Move root up one level")
