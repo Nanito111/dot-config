@@ -65,6 +65,7 @@ end
 require("config.winopts")
 require("config.indent") -- indentación por tipo de archivo (antes se hacía en ftplugin)
 require("config.theme") -- registro central de highlights que reaccionan a ColorScheme
+require("config.transparent").setup() -- fondo transparente (antes de config.highlights, que deriva de Normal)
 require("plugins.local.notify") -- toasts: sobrescribe vim.notify (antes del resto)
 require("plugins.local.input") -- inputs flotantes: sobrescribe vim.ui.input
 -- Aplicar el colorscheme LO ANTES POSIBLE (ya con theme+notify listos): así el fondo

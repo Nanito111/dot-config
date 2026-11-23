@@ -37,6 +37,7 @@ local DEFAULTS = {
   ["ui.dashboard_effect"] = "shimmer",
   ["ui.dashboard_color"] = "auto",
   ["ui.breadcrumb_symbol"] = "◂",
+  ["ui.transparent"] = false,
 }
 M.DEFAULTS = DEFAULTS
 
@@ -383,6 +384,21 @@ local function build()
           end,
           apply = picker.set_icons, -- set_icons ya persiste (bool: no hay preview/cancel)
           set = picker.set_icons,
+        }),
+        provider({
+          id = "ui.transparent",
+          label = "Transparent background",
+          type = "bool",
+          default = DEFAULTS["ui.transparent"],
+          get = function()
+            return require("config.transparent").enabled()
+          end,
+          apply = function(v)
+            require("config.transparent").set(v)
+          end,
+          set = function(v)
+            require("config.transparent").set(v)
+          end,
         }),
       },
     },
