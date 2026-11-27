@@ -100,8 +100,9 @@ local function build_explorer()
   act("500.80.10", "PopUp.Copy path.Absolute", A .. "copy_path('abs')<CR>")
   act("500.80.20", "PopUp.Copy path.Relative", A .. "copy_path('rel')<CR>")
   act("500.80.30", "PopUp.Copy path.Name", A .. "copy_path('name')<CR>")
-  act("500.90", "PopUp.Set folder as cwd", A .. "set_cwd()<CR>")
-  act("500.91", "PopUp.Open in system", A .. "open_in_system()<CR>")
+  act("500.90", "PopUp.Open terminal here", A .. "open_terminal()<CR>")
+  act("500.91", "PopUp.Set folder as cwd", A .. "set_cwd()<CR>")
+  act("500.92", "PopUp.Open in system", A .. "open_in_system()<CR>")
 end
 
 function M.setup()

@@ -23,10 +23,15 @@ local function goto_target_win()
   api.nvim_set_current_win(win)
 end
 
--- Crea un terminal (con nombre opcional) en la ventana de edición
-function M.new(name)
+-- Crea un terminal (con nombre opcional) en la ventana de edición. Con `cwd` arranca ahí.
+function M.new(name, cwd)
   goto_target_win()
-  vim.cmd("terminal")
+  if cwd and cwd ~= "" then
+    vim.cmd("enew") -- buffer vacío donde adjuntar el terminal con su cwd
+    vim.fn.jobstart({ vim.o.shell }, { term = true, cwd = cwd })
+  else
+    vim.cmd("terminal")
+  end
   if name and name ~= "" then
     vim.b[api.nvim_get_current_buf()].term_name = name
   end

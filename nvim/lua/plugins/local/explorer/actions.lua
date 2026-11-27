@@ -214,6 +214,15 @@ function M.set_cwd()
   end
 end
 
+-- Abre un terminal en la carpeta bajo el cursor (el padre si es un archivo)
+function M.open_terminal()
+  local s = cur()
+  if not s then
+    return
+  end
+  require("config.terminal").new(nil, dir_of(s))
+end
+
 -- Ruta relativa al cwd para mostrar en los prompts (más corta): "" si es el propio
 -- cwd, la parte relativa si está dentro, o la ruta absoluta si queda fuera del cwd.
 local function rel_cwd(path)
