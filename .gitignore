@@ -19,3 +19,4 @@
 !/uwsm
 !/xdg-desktop-portal
 !/xdg-terminals.list
+/nvim/lua/plugins/specs/pkgforge.lua
