@@ -85,9 +85,15 @@ usr_cmd("ReloadConfig", function(o)
 
       -- Recargar plugins puede reaplicar el colorscheme (hi clear) y borrar nuestros
       -- highlights locales (cursor, git, statusline, floats, tabline...). Reaplicamos
-      -- el tema para dispararlos de nuevo y restaurarlos.
+      -- el tema para dispararlos de nuevo y restaurarlos. También en diferido: algún plugin
+      -- reaplica colores en un vim.schedule, que correría DESPUÉS del reaplicado síncrono.
       pcall(function()
         require("config.themes").setup()
+      end)
+      vim.schedule(function()
+        pcall(function()
+          require("config.themes").setup()
+        end)
       end)
     end
     -- blink.cmp NO se recarga a propósito (ver nota arriba): se deja intacto para que
