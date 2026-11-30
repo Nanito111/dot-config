@@ -223,6 +223,22 @@ function M.open_terminal()
   require("config.terminal").new(nil, dir_of(s))
 end
 
+-- Crea un workspace (tab con cwd propio) desde la carpeta bajo el cursor; nombre con ghost text
+function M.create_workspace()
+  local s = cur()
+  if not s then
+    return
+  end
+  local dir = dir_of(s)
+  local suggested = require("config.workspaces").name_for(dir)
+  vim.ui.input({ prompt = "Workspace name: ", placeholder = suggested, relative = "editor" }, function(name)
+    if name == nil then
+      return
+    end
+    require("plugins.local.workspace").new(dir, name)
+  end)
+end
+
 -- Ruta relativa al cwd para mostrar en los prompts (más corta): "" si es el propio
 -- cwd, la parte relativa si está dentro, o la ruta absoluta si queda fuera del cwd.
 local function rel_cwd(path)

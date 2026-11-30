@@ -60,6 +60,7 @@ local I = {
   terminal = "\u{f489}",
   cwd = "\u{f07b}",
   system = "\u{f08e}",
+  workspace = "\u{f009}",
 }
 
 -- ── Menú del editor (buffers de código/texto) ─────────────────────────
@@ -133,8 +134,9 @@ local function build_explorer()
   act("500.80.20", P .. "Relative", A .. "copy_path('rel')<CR>")
   act("500.80.30", P .. "Name", A .. "copy_path('name')<CR>")
   act("500.90", "PopUp." .. I.terminal .. " Open terminal here", A .. "open_terminal()<CR>")
-  act("500.91", "PopUp." .. I.cwd .. " Set folder as cwd", A .. "set_cwd()<CR>")
-  act("500.92", "PopUp." .. I.system .. " Open in system", A .. "open_in_system()<CR>")
+  act("500.91", "PopUp." .. I.workspace .. " Create workspace from folder", A .. "create_workspace()<CR>")
+  act("500.92", "PopUp." .. I.cwd .. " Set folder as cwd", A .. "set_cwd()<CR>")
+  act("500.93", "PopUp." .. I.system .. " Open in system", A .. "open_in_system()<CR>")
 end
 
 function M.setup()
