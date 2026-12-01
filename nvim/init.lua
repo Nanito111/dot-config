@@ -4,6 +4,10 @@ if vim.loader then
   vim.loader.enable()
 end
 
+-- Perfilado del arranque: envuelve `require` para medir cada módulo (ver :StartupTime). Lo
+-- antes posible; se restaura al final de este archivo con stop().
+require("config.profile").start()
+
 -- Desactivar netrw por completo: usamos nuestro explorador propio
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
@@ -102,3 +106,5 @@ require("config.highlights")
 -- arranque tras invalidar la caché de un tema que compila, como monokai-pro). Con todo ya
 -- cargado, reafirmarlo deja el arranque en el mismo estado que :ReloadConfig.
 require("config.themes").setup()
+
+require("config.profile").stop() -- fin del perfilado del arranque (restaura require)

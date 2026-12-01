@@ -207,3 +207,13 @@ end, { desc = "Trim trailing whitespace in current buffer" })
 usr_cmd("LintInfo", function()
   require("config.lintinfo").show()
 end, { desc = "Buffer linters: command, availability and status" })
+
+-- Diagnóstico de la config (atajo de :checkhealth config)
+usr_cmd("ConfigHealth", function()
+  vim.cmd("checkhealth config")
+end, { desc = "Health check of the config (binaries, Mason, settings…)" })
+
+-- Perfilado del arranque: total + módulos más lentos (ver config.profile)
+usr_cmd("StartupTime", function()
+  require("config.profile").report()
+end, { desc = "Startup profile: total and slowest modules" })
