@@ -94,6 +94,7 @@ require("plugins.local.envcloak") -- ocultar valores en archivos .env
 require("plugins.local.todo") -- resaltar TODO/FIXME + picker de proyecto (:Todos)
 require("plugins.local.settings.panel") -- panel de configuración (:Settings, <leader>uu)
 require("plugins.local.mason") -- gestor de herramientas como vista del sidebar (:Mason)
+require("plugins.local.commands") -- lista de comandos buscable como vista del sidebar (:Commands)
 require("config.highlights")
 
 -- El colorscheme se aplica antes (línea ~73) para evitar un frame con colores por defecto,

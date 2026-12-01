@@ -456,7 +456,7 @@ api.nvim_create_autocmd("WinResized", {
 -- comando nativo con noremap. Los <C-w> de NAVEGACIÓN (h/l/w/p…) siguen funcionando.
 api.nvim_create_autocmd("FileType", {
   group = api.nvim_create_augroup("PanelFixed", { clear = true }),
-  pattern = { "explorer", "settings", "mason", "minimap" },
+  pattern = { "explorer", "settings", "mason", "commands", "minimap" },
   callback = function(ev)
     vim.b[ev.buf].fixed_panel = true
   end,
