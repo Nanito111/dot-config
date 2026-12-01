@@ -81,6 +81,7 @@ function M.new(dir, name)
   vim.cmd("wincmd p")
   require("plugins.local.sidebar").refresh()
   require("plugins.local.dashboard").open()
+  require("plugins.local.session").restore_into_current(dir) -- reabre los archivos guardados del workspace
   vim.cmd("redrawtabline")
 end
 
@@ -251,6 +252,23 @@ end
 
 -- Expuesto para el picker: buffers (archivos) de la tab actual
 M.tab_buffers = tab_buffer_list
+
+-- Snapshot de todos los workspaces (tabs) para persistir la sesión: por tab, su cwd, nombre
+-- y los bufnr de archivo que le pertenecen. Lo consume plugins.local.session.
+function M.snapshot_tabs()
+  local out = {}
+  for _, tab in ipairs(api.nvim_list_tabpages()) do
+    local num = api.nvim_tabpage_get_number(tab)
+    local files = {}
+    for _, b in ipairs(tab_buffers[tab] or {}) do
+      if is_file_buf(b) then
+        files[#files + 1] = b
+      end
+    end
+    out[#out + 1] = { tab = tab, cwd = vim.fn.getcwd(-1, num), name = tab_name(num, tab), files = files }
+  end
+  return out
+end
 
 -- Cicla entre los buffers de la tab actual (delta +1 / -1)
 function M.cycle_buffer(delta)

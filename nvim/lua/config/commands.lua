@@ -162,6 +162,10 @@ usr_cmd("Workspaces", function()
   require("plugins.local.workspace").pick()
 end, { desc = "List workspaces (picker)" })
 
+usr_cmd("WorkspaceSessionClear", function()
+  require("plugins.local.session").clear_current()
+end, { desc = "Forget this workspace's saved open files" })
+
 -- Cerrar buffer respetando el workspace (misma lógica que <leader>x): al cerrar el
 -- actual se muestra otro del MISMO workspace, no uno global de otra tab. Con argumento
 -- (nº o nombre de buffer) se delega al :bdelete nativo; sin argumento cierra el actual.

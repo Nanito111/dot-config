@@ -86,6 +86,7 @@ require("config.treesitter") -- resaltado nativo (parsers/queries bundled de Neo
 require("plugins.local.dashboard")
 require("plugins.local.statusline")
 require("plugins.local.workspace")
+require("plugins.local.session") -- sesión por workspace: guardar al salir / restaurar archivos
 require("plugins.local.git")
 require("plugins.local.winbar")
 require("plugins.local.explorer")

@@ -38,13 +38,19 @@ local DEFAULTS = {
   ["ui.dashboard_color"] = "auto",
   ["ui.breadcrumb_symbol"] = "◂",
   ["ui.transparent"] = false,
+  ["workspace.restore_session"] = true,
 }
 M.DEFAULTS = DEFAULTS
 
 local overrides = nil -- cache en memoria; nil = aún no cargado del disco
+local corrupt_backup = nil -- ruta del respaldo si el json estaba ilegible este arranque
 
 local function persist()
-  pcall(vim.fn.writefile, { vim.json.encode(overrides) }, FILE)
+  -- encode dentro del pcall: si fallara, no truncar el json con basura (mejor no persistir).
+  local ok, encoded = pcall(vim.json.encode, overrides)
+  if ok then
+    pcall(vim.fn.writefile, { encoded }, FILE)
+  end
 end
 
 -- ── Migración de los archivitos sueltos de versiones anteriores ─────
@@ -104,11 +110,26 @@ local function ensure_loaded()
     return
   end
   overrides = {}
-  local ok, lines = pcall(vim.fn.readfile, FILE)
-  if ok and lines and lines[1] then
-    local decoded_ok, tbl = pcall(vim.json.decode, lines[1])
-    if decoded_ok and type(tbl) == "table" then
-      overrides = tbl
+  if vim.fn.filereadable(FILE) == 1 then
+    local ok, lines = pcall(vim.fn.readfile, FILE)
+    local raw = (ok and lines) and table.concat(lines, "\n") or "" -- tolera json en varias líneas
+    if raw ~= "" then
+      local decoded_ok, tbl = pcall(vim.json.decode, raw)
+      if decoded_ok and type(tbl) == "table" then
+        overrides = tbl
+      else
+        -- el json existe y tiene contenido, pero es ilegible: respaldarlo antes de pisarlo
+        -- (no perder los ajustes en silencio) y avisar. Se arranca con los defaults.
+        corrupt_backup = FILE .. ".corrupt-" .. os.date("%Y%m%d-%H%M%S")
+        pcall(vim.fn.rename, FILE, corrupt_backup)
+        vim.schedule(function()
+          vim.notify(
+            "settings.json ilegible: respaldado en " .. corrupt_backup .. " y reiniciado a los valores por defecto",
+            vim.log.levels.WARN,
+            { title = "settings" }
+          )
+        end)
+      end
     end
   end
   migrate()
@@ -144,6 +165,17 @@ end
 function M.is_overridden(id)
   ensure_loaded()
   return overrides[id] ~= nil
+end
+
+-- Estado del almacén para :checkhealth (config): ruta, nº de overrides activos y, si el json
+-- estaba ilegible este arranque, la ruta del respaldo que se dejó.
+function M.store_status()
+  ensure_loaded()
+  local n = 0
+  for _ in pairs(overrides) do
+    n = n + 1
+  end
+  return { file = FILE, count = n, corrupt_backup = corrupt_backup }
 end
 
 -- Default del CÓDIGO (previo a aplicar overrides) de cada opción de Vim con override.
@@ -603,6 +635,21 @@ local function build()
     {
       title = "Workspaces",
       items = {
+        provider({
+          id = "workspace.restore_session",
+          label = "Restore open files per workspace",
+          type = "bool",
+          default = DEFAULTS["workspace.restore_session"],
+          get = function()
+            return require("plugins.local.session").enabled()
+          end,
+          apply = function(v)
+            require("plugins.local.session").set(v)
+          end,
+          set = function(v)
+            require("plugins.local.session").set(v)
+          end,
+        }),
         {
           id = "workspace.names",
           label = "Predefined names by path",
