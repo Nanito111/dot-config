@@ -17,12 +17,13 @@ hl.monitor({
     scale    = 1,
 })
 
--- Nreal glasses
+-- Nreal Master-G
 hl.monitor({
     output   = "desc: Nreal MGMG2710C",
     mode     = "1920x1080@120",
     position = "auto",
     scale    = 1,
+    supports_wide_color = -1,
 })
 
 -- Samsung LF24T450F
