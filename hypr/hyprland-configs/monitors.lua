@@ -32,4 +32,5 @@ hl.monitor({
     mode     = "1920x1080@60",
     position = "auto-right",
     scale    = 1,
+    supports_wide_color = -1,
 })
