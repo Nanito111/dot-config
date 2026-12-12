@@ -39,8 +39,8 @@ hl.bind(MainMod .. " + 9", hl.dsp.focus({ workspace = 9 }))
 hl.bind(MainMod .. " + 0", hl.dsp.focus({ workspace = 10 }))
 
 -- Scroll through workspaces on monitor
-hl.bind(MainMod .. " + CONTROL + H", hl.dsp.focus({ workspace = "m-1" }))
-hl.bind(MainMod .. " + CONTROL + L", hl.dsp.focus({ workspace = "m+1" }))
+hl.bind(MainMod .. " + CONTROL + K", hl.dsp.focus({ workspace = "m-1" }))
+hl.bind(MainMod .. " + CONTROL + J", hl.dsp.focus({ workspace = "m+1" }))
 hl.bind(MainMod .. " + CONTROL + mouse_up", hl.dsp.focus({ workspace = "m-1" }))
 hl.bind(MainMod .. " + CONTROL + mouse_down",   hl.dsp.focus({ workspace = "m+1" }))
 
@@ -55,8 +55,8 @@ hl.bind(MainMod .. " + SHIFT + 8", hl.dsp.window.move({ workspace = 8 }))
 hl.bind(MainMod .. " + SHIFT + 9", hl.dsp.window.move({ workspace = 9 }))
 hl.bind(MainMod .. " + SHIFT + 0", hl.dsp.window.move({ workspace = 10 }))
 
-hl.bind(MainMod .. " + SHIFT + CONTROL + H", hl.dsp.window.move({ workspace = "m-1" }))
-hl.bind(MainMod .. " + SHIFT + CONTROL + L", hl.dsp.window.move({ workspace = "m+1" }))
+hl.bind(MainMod .. " + SHIFT + CONTROL + K", hl.dsp.window.move({ workspace = "m-1" }))
+hl.bind(MainMod .. " + SHIFT + CONTROL + J", hl.dsp.window.move({ workspace = "m+1" }))
 
 -- Special workspace (scratchpad)
 hl.bind(MainMod .. " + A",         hl.dsp.workspace.toggle_special("magic"))

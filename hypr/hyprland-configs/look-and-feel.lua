@@ -104,7 +104,7 @@ hl.animation({ leaf = "fadeOut",         enabled = true,  speed = 1.00, bezier =
 hl.animation({ leaf = "fade",            enabled = true,  speed = 3.03, bezier = "quick" })
 hl.animation({ leaf = "layersIn",        enabled = true,  speed = 0.80, bezier = "quick",       style = "popin" })
 hl.animation({ leaf = "layersOut",       enabled = true,  speed = 0.30, bezier = "quick",       style = "fade" })
-hl.animation({ leaf = "workspaces",      enabled = true,  speed = 1.50, bezier = "quick",       style = "slide" })
+hl.animation({ leaf = "workspaces",      enabled = true,  speed = 1.50, bezier = "quick",       style = "slidevert" })
 hl.animation({ leaf = "specialWorkspace",enabled = true,  speed = 1.50, bezier = "almostLinear",style = "fade" })
 hl.animation({ leaf = "zoomFactor",      enabled = true,  speed = 1.60, bezier = "easeOutCirc" })
 hl.animation({ leaf = "monitorAdded",    enabled = true,  speed = 3.00, bezier = "easeInOutCubic" })
