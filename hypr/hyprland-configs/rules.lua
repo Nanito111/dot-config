@@ -120,6 +120,14 @@ hl.window_rule({
     size  = { 500, 200 },
 })
 
+-- thunar progress
+hl.window_rule({
+    name = "thunar-progress-float",
+    match = { initial_class = "thunar", initial_title = "File Operation Progress" },
+    float = true,
+    size = { 450, 116},
+})
+
 -- dbeaver splash
 hl.window_rule({
     name = "dbeaver-splash",
