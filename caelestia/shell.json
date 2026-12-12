@@ -2,29 +2,29 @@
     "appearance": {
         "anim": {
             "durations": {
-                "scale": 0.48
+                "scale": 0.9
             }
         },
         "font": {
             "body": {
-                "family": "Patrick Hand"
+                "family": "Adwaita Sans"
             },
-            "clock": "Cherry Bomb One",
+            "clock": "Bitcount Prop Single",
             "headline": {
-                "family": "Cherry Bomb One"
+                "family": "Bitcount Single"
             },
             "icon": {
                 "family": "Material Symbols Rounded"
             },
             "label": {
-                "family": "Patrick Hand"
+                "family": "Bitcount Single"
             },
             "mono": {
-                "family": "Noto Mono"
+                "family": "Adwaita Mono"
             },
             "scale": 1,
             "title": {
-                "family": "Cherry Bomb One"
+                "family": "Bitcount Single"
             },
             "workspaces": "Rubik"
         },
@@ -38,7 +38,7 @@
             "scale": 0.37
         },
         "transparency": {
-            "base": 0.95,
+            "base": 0.90,
             "enabled": true
         }
     },
@@ -51,7 +51,7 @@
             },
             "enabled": true,
             "invertColors": false,
-            "position": "middle-left",
+            "position": "bottom-right",
             "shadow": {
                 "blur": 2,
                 "enabled": true,
@@ -239,7 +239,7 @@
             "waterfox",
             "foot",
             "obsidian",
-            "helium"
+            "brave-browser"
         ],
         "hiddenApps": [
             "thunar-settings",
