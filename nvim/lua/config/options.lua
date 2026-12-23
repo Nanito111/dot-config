@@ -52,6 +52,50 @@ opt.swapfile = false
 opt.backup = false
 opt.updatetime = 250 -- respuesta más rápida (para LSP)
 opt.clipboard = "unnamedplus" -- integración con el portapapeles del sistema
+
+-- WSL con wl-clipboard: igual que el proveedor integrado de Neovim, pero quitando el \r de
+-- fin de línea que trae el texto copiado en Windows (si no, al pegar aparecen ^M).
+if vim.fn.has("wsl") == 1 and vim.fn.executable("wl-copy") == 1 and vim.fn.executable("wl-paste") == 1 then
+  glob.clipboard = {
+    name = "wsl-wl-clipboard",
+    copy = {
+      ["+"] = { "wl-copy", "--type", "text/plain" },
+      ["*"] = { "wl-copy", "--primary", "--type", "text/plain" },
+    },
+    paste = {
+      ["+"] = { "sh", "-c", [[wl-paste --no-newline | sed 's/\r$//']] },
+      ["*"] = { "sh", "-c", [[wl-paste --no-newline --primary | sed 's/\r$//']] },
+    },
+    cache_enabled = 1,
+  }
+end
+
+-- WSL: Neovim detecta solo wl-clipboard y win32yank (los más rápidos). Si no hay ninguno,
+-- se usan clip.exe y PowerShell, que vienen con Windows (pegar tarda ~1 s o más).
+if
+  vim.fn.has("wsl") == 1
+  and vim.fn.executable("wl-copy") == 0
+  and vim.fn.executable("win32yank.exe") == 0
+  and vim.fn.executable("clip.exe") == 1
+then
+  -- clip.exe no entiende UTF-8: se le pasa UTF-16LE para conservar acentos y emojis
+  local copy = { "sh", "-c", "iconv -f UTF-8 -t UTF-16LE | clip.exe" }
+  local paste = {
+    "powershell.exe",
+    "-NoLogo",
+    "-NoProfile",
+    "-NonInteractive",
+    "-Command",
+    "[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false);"
+      .. '[Console]::Out.Write(("" + (Get-Clipboard -Raw)).Replace("`r", ""))',
+  }
+  glob.clipboard = {
+    name = "wsl-windows",
+    copy = { ["+"] = copy, ["*"] = copy },
+    paste = { ["+"] = paste, ["*"] = paste },
+    cache_enabled = 1,
+  }
+end
 opt.termguicolors = true
 
 -- Shell según el sistema operativo (usado por las terminales)
