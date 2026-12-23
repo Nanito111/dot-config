@@ -30,6 +30,7 @@ not worth rewriting: completion, LSP, and colorschemes.
 | **A clipboard provider** | `clipboard=unnamedplus` needs one: `win32yank` (WSL), `wl-clipboard`/`xclip` (Linux), `pbcopy` (macOS). |
 | **`lazygit`** | Floating git window: `:Lazygit` / `<M-g>`. |
 | **`claude`** (CLI) | Floating window: `:Claude` / `<M-c>`. |
+| **`pkgforge`** | Floating window: `:PkgforgeTui` / `<M-p>`. |
 | **Rust / `cargo`** | Only if `blink.cmp` can't download its prebuilt binary; it falls back to the Lua matcher with a warning. |
 
 ---

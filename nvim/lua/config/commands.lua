@@ -120,6 +120,10 @@ usr_cmd("Lazygit", function()
   floatterm.toggle("LazyGit 󰊢", { "lazygit" })
 end, { desc = "Open lazygit in a floating window" })
 
+usr_cmd("PkgforgeTui", function()
+  floatterm.toggle("Pkgforge 󰏗", { "pkgforge" })
+end, { desc = "Open pkgforge in a floating window" })
+
 -- Pickers (ripgrep + matchfuzzy)
 usr_cmd("Files", function()
   require("plugins.local.picker").files()

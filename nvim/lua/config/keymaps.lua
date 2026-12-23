@@ -241,6 +241,7 @@ end, { silent = true, desc = "Revert last replace (workspace)" })
 -- Terminales flotantes
 map({ "n", "t" }, "<M-g>", "<cmd>Lazygit<CR>", { silent = true, desc = "Lazygit (float)" })
 map({ "n", "t" }, "<M-c>", "<cmd>Claude<CR>", { silent = true, desc = "Claude (float)" })
+map({ "n", "t" }, "<M-p>", "<cmd>PkgforgeTui<CR>", { silent = true, desc = "Pkgforge (float)" })
 
 -- Git
 map("n", "<leader>gb", "<cmd>GitBlame<CR>", { silent = true, desc = "Git blame line (popup)" })
