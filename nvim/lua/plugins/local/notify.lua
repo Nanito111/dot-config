@@ -1,6 +1,7 @@
 -- Notificaciones como toast (plugin-free): sobrescribe vim.notify para mostrar
--- ventanas flotantes arriba a la derecha, apilables y auto-cerrables, con color e
--- icono por nivel. Guarda historial y lo expone con :Notifications.
+-- ventanas flotantes apilables y auto-cerrables, con color e icono por nivel. La posición
+-- se elige en el panel de configuración (ui.notify_position). Guarda historial y lo expone
+-- con :Notifications.
 local api = vim.api
 local palette = require("config.palette")
 local theme = require("config.theme")
@@ -28,7 +29,7 @@ local LEVELS = {
 }
 
 local MAX_W = 60 -- ancho máximo del toast
-local active = {} -- toasts en pantalla (de arriba a abajo)
+local active = {} -- toasts en pantalla (del borde hacia el centro)
 local history = {} -- { { msg, level, time, hl, icon } }, máx 100
 
 -- ── Utilidades ─────────────────────────────────────────────────────
@@ -49,20 +50,43 @@ local function to_lines(msg, w)
   return out
 end
 
--- Recoloca todos los toasts activos apilados desde arriba a la derecha
+-- ── Posición ───────────────────────────────────────────────────────
+local POSITIONS = { "top-left", "top-center", "top-right", "bottom-left", "bottom-center", "bottom-right" }
+local settings = require("config.settings")
+local DEFAULT_POSITION = settings.DEFAULTS["ui.notify_position"]
+
+local function valid_position(pos)
+  return vim.tbl_contains(POSITIONS, pos) and pos or DEFAULT_POSITION
+end
+local position = valid_position(settings.value("ui.notify_position", DEFAULT_POSITION))
+
+-- Config de ventana de un toast separado `offset` filas del borde (superior o inferior)
+local function placement(width, height, offset)
+  local bottom = vim.startswith(position, "bottom")
+  local anchor, col = "W", 1
+  if vim.endswith(position, "right") then
+    anchor, col = "E", vim.o.columns - 1
+  elseif vim.endswith(position, "center") then
+    col = math.max(0, math.floor((vim.o.columns - width - 2) / 2)) -- 2 = bordes laterales
+  end
+  return {
+    relative = "editor",
+    anchor = (bottom and "S" or "N") .. anchor,
+    -- abajo: por encima de la statusline y de la línea de comandos
+    row = bottom and (vim.o.lines - vim.o.cmdheight - 1 - offset) or (1 + offset),
+    col = col,
+    width = width,
+    height = height,
+  }
+end
+
+-- Recoloca todos los toasts activos, apilados desde el borde elegido
 local function reflow()
-  local row = 1
+  local offset = 0
   for _, t in ipairs(active) do
     if t.win and api.nvim_win_is_valid(t.win) then
-      api.nvim_win_set_config(t.win, {
-        relative = "editor",
-        anchor = "NE",
-        row = row,
-        col = vim.o.columns - 1,
-        width = t.width,
-        height = t.height,
-      })
-      row = row + t.height + 2 -- alto + bordes + hueco
+      api.nvim_win_set_config(t.win, placement(t.width, t.height, offset))
+      offset = offset + t.height + 2 -- alto + bordes
     end
   end
 end
@@ -132,13 +156,7 @@ local function show(msg, level, opts)
   vim.bo[buf].modifiable = false
   vim.bo[buf].bufhidden = "wipe"
 
-  local win = api.nvim_open_win(buf, false, {
-    relative = "editor",
-    anchor = "NE",
-    row = 1,
-    col = vim.o.columns - 1,
-    width = width,
-    height = #body,
+  local config = vim.tbl_extend("error", placement(width, #body, 0), {
     style = "minimal",
     title = title,
     title_pos = "left",
@@ -146,6 +164,7 @@ local function show(msg, level, opts)
     noautocmd = true,
     zindex = 200,
   })
+  local win = api.nvim_open_win(buf, false, config)
   require("plugins.local.ui.win").set_opts(win, {
     winhighlight = "NormalFloat:NormalFloat,FloatBorder:" .. L.hl .. ",FloatTitle:" .. L.hl,
     wrap = false,
@@ -158,6 +177,32 @@ local function show(msg, level, opts)
   toast.timer = vim.defer_fn(function()
     dismiss(toast)
   end, opts.timeout or L.timeout)
+  return toast
+end
+
+-- ── Posición: API para el panel de configuración ───────────────────
+function M.positions()
+  return vim.deepcopy(POSITIONS)
+end
+
+function M.get_position()
+  return position
+end
+
+-- Mueve los toasts y muestra uno de ejemplo en la nueva posición (vista previa, sin guardar)
+local sample
+function M.apply_position(pos)
+  position = valid_position(pos)
+  if sample then
+    dismiss(sample)
+  end
+  reflow()
+  sample = show("Notifications appear here", levels.INFO, { title = "Preview", ephemeral = true, timeout = 2000 })
+end
+
+function M.set_position(pos)
+  M.apply_position(pos)
+  settings.record("ui.notify_position", position)
 end
 
 -- ── Override de vim.notify ─────────────────────────────────────────
@@ -244,7 +289,7 @@ end, {
   desc = "Close visible toasts (with ! also clears the history)",
 })
 
--- Recolocar al redimensionar (la columna derecha cambia)
+-- Recolocar al redimensionar (cambian los bordes y el centro)
 api.nvim_create_autocmd("VimResized", {
   group = api.nvim_create_augroup("Notify", { clear = true }),
   callback = reflow,

@@ -38,6 +38,7 @@ local DEFAULTS = {
   ["ui.dashboard_color"] = "auto",
   ["ui.breadcrumb_symbol"] = "◂",
   ["ui.transparent"] = false,
+  ["ui.notify_position"] = "top-center",
   ["workspace.restore_session"] = true,
 }
 M.DEFAULTS = DEFAULTS
@@ -312,6 +313,7 @@ local function build()
   local winbar = require("plugins.local.winbar")
   local winopts = require("config.winopts")
   local trailing = require("plugins.local.trailing")
+  local notify = require("plugins.local.notify")
 
   -- adaptador para settings respaldados por un proveedor (apply puro + set que persiste)
   local function provider(spec)
@@ -431,6 +433,19 @@ local function build()
           set = function(v)
             require("config.transparent").set(v)
           end,
+        }),
+        provider({
+          id = "ui.notify_position",
+          label = "Notification position",
+          type = "enum",
+          default = DEFAULTS["ui.notify_position"],
+          choices = notify.positions,
+          display = function(v)
+            return (v:gsub("-", " "))
+          end,
+          get = notify.get_position,
+          apply = notify.apply_position,
+          set = notify.set_position,
         }),
       },
     },
