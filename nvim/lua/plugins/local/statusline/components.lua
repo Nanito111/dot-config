@@ -85,6 +85,11 @@ function _G.statusline_indent_amount_click(_, _, button)
   vim.cmd("redrawstatus")
 end
 
+-- Botón del componente `envcloak`: oculta/muestra los valores de los archivos dotenv.
+function _G.statusline_envcloak_click()
+  require("plugins.local.envcloak").toggle()
+end
+
 -- ── Componentes ────────────────────────────────────────────────────
 -- Frame actual del spinner del linter. El índice lo avanza un timer en init.lua mientras
 -- nvim-lint esté analizando; aquí solo se lee para pintar el frame vigente.
@@ -280,6 +285,24 @@ M.components = {
         { text = " " }, -- separador (sin click)
         { text = tostring(width), click = "v:lua.statusline_indent_amount_click" },
       },
+    }
+  end,
+
+  -- botón de ocultamiento de valores: solo aparece en archivos dotenv. Con los valores a
+  -- la vista se pinta en color de aviso. Clic en cualquier parte de la píldora = alternar.
+  envcloak = function()
+    local cloak = require("plugins.local.envcloak")
+    if not cloak.is_env(api.nvim_get_current_buf()) then
+      return nil
+    end
+    local raw = cloak.is_enabled() and (cfg.icons.cloak_on .. " hidden")
+      or ("%#StDiagWarn#" .. cfg.icons.cloak_off .. " visible")
+    return {
+      raw = raw,
+      hl = "StInfo",
+      align = "l",
+      min_width = 9, -- "hidden" / "visible" no cambian de ancho al alternar
+      click = "v:lua.statusline_envcloak_click",
     }
   end,
 

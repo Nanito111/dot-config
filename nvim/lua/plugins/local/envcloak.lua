@@ -19,6 +19,13 @@ local function is_env(buf)
   return base == ".env" or base:match("^%.env%.") ~= nil or base:match("%.env$") ~= nil or base == ".envrc"
 end
 
+M.is_env = is_env
+
+-- ¿está activo el ocultamiento? (lo muestra el botón de la statusline)
+function M.is_enabled()
+  return enabled
+end
+
 -- Coloca/actualiza las máscaras del buffer. Revela la línea `reveal` (1-based) para
 -- poder editarla; -1 = no revelar ninguna.
 local function apply(buf, reveal)
@@ -74,6 +81,7 @@ function M.toggle()
       apply(buf, api.nvim_get_current_buf() == buf and api.nvim_win_get_cursor(0)[1] or -1)
     end
   end
+  vim.cmd("redrawstatus") -- actualizar el botón de la statusline
   vim.notify("Hide .env: " .. (enabled and "ON" or "OFF"), vim.log.levels.INFO, { title = "EnvCloak" })
 end
 

@@ -74,6 +74,8 @@ return {
     linter = "\u{f188}", --  linter(s) del buffer (nvim-lint)
     formatter = "\u{f0d0}", --  formatter(s) del buffer (conform)
     indent = "\u{f036}", --  tipo de indentación (espacios/tabs)
+    cloak_on = "\u{f070}", --  valores dotenv ocultos
+    cloak_off = "\u{f06e}", --  valores dotenv a la vista
     diag_error = "\u{f057}", --  diagnóstico: error
     diag_warn = "\u{f071}", --  diagnóstico: aviso
     diag_info = "\u{f05a}", --  diagnóstico: info
